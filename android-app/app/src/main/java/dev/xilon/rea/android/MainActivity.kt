@@ -160,7 +160,7 @@ class MainActivity : Activity() {
     }
 
     private fun runCommand() {
-        val args = try { tokenize(command.text.trim()) } catch (error: Throwable) {
+        val args = try { tokenize(command.text.toString().trim()) } catch (error: Throwable) {
             output.text = "Comandă invalidă: ${error.message}"
             return
         }
