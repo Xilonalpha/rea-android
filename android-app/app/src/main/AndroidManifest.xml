@@ -3,7 +3,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:allowBackup="false"
-        android:label="REA Reverse Engineering"
+        android:label="XILON Reverse Engineering"
         android:icon="@mipmap/rea_launcher"
         android:roundIcon="@mipmap/rea_launcher"
         android:theme="@style/AppTheme"
