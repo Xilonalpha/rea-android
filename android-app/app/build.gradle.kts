@@ -137,7 +137,7 @@ android {
         versionCode = 2
         versionName = "2.0.0-engine"
         ndk { abiFilters += listOf("arm64-v8a") }
-        externalNativeBuild { cmake { cppFlags += listOf("-std=c++17") } }
+        externalNativeBuild { cmake { cppFlags += listOf("-std=c++20") } }
     }
     packaging { jniLibs { useLegacyPackaging = false } }
     externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.22.1" } }
