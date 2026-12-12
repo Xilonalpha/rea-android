@@ -137,7 +137,12 @@ android {
         versionCode = 2
         versionName = "2.0.0-engine"
         ndk { abiFilters += listOf("arm64-v8a") }
-        externalNativeBuild { cmake { cppFlags += listOf("-std=c++20") } }
+        externalNativeBuild {
+            cmake {
+                cppFlags += listOf("-std=c++20")
+                arguments += listOf("-DANDROID_STL=c++_shared")
+            }
+        }
     }
     packaging { jniLibs { useLegacyPackaging = false } }
     externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt"); version = "3.22.1" } }
