@@ -8,7 +8,7 @@ plugins {
 }
 
 val reaRoot = rootProject.projectDir.parentFile
-val nodeMobileVersion = "24.18.0-0"
+val nodeMobileVersion = "24.22.1-0"
 val nodeMobileAsset = "nodejs-mobile-android-$nodeMobileVersion.zip"
 val nodeMobileUrl = "https://github.com/fogtape/nodejs-mobile/releases/download/v$nodeMobileVersion/$nodeMobileAsset"
 val nodeMobileSumsUrl = "https://github.com/fogtape/nodejs-mobile/releases/download/v$nodeMobileVersion/SHA256SUMS"
@@ -125,11 +125,11 @@ val extractNodeMobileRuntime = tasks.register("extractNodeMobileRuntime") {
 
 android {
     namespace = "dev.xilon.rea.android"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "dev.xilon.rea.android"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 2
         versionName = "2.0.0-engine"
         ndk { abiFilters += listOf("arm64-v8a") }
