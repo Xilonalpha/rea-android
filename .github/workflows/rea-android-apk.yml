@@ -1,0 +1,71 @@
+name: Build REA Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android-app/**'
+      - 'android-app/node-runtime/**'
+      - 'src/**'
+      - 'scripts/**'
+      - 'bridge/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/rea-android-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.0'
+          cache: npm
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Install Android SDK tools
+        uses: android-actions/setup-android@v3
+      - name: Install SDK / NDK / CMake components
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
+      - name: Validate Node version
+        run: node --version && npm --version
+      - name: Install REA dependencies
+        run: npm ci
+      - name: Build Android debug APK
+        working-directory: android-app
+        run: gradle --no-daemon --stacktrace assembleDebug
+      - name: Verify APK output and embedded engine libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="android-app/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          unzip -l "$APK" | grep -E 'lib/arm64-v8a/libnode.so'
+          unzip -l "$APK" | grep -E 'lib/arm64-v8a/libnative-lib.so'
+          unzip -l "$APK" | grep -E 'assets/nodejs-project/main.js'
+          sha256sum "$APK" | tee android-app/app/build/outputs/apk/debug/SHA256SUMS.txt
+      - name: Upload APK and build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rea-android-debug-apk
+          path: |
+            android-app/app/build/outputs/apk/debug/*.apk
+            android-app/app/build/outputs/apk/debug/SHA256SUMS.txt
+            android-app/app/build/reports/**
+          if-no-files-found: warn
+          retention-days: 14
