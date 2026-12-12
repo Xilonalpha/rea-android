@@ -1,12 +1,12 @@
 # REA Android — embedded engine edition
 
-This is an Android host for the **real REA CLI codebase**, not a separate demo analyzer. It keeps the original repository beside `android-app/` and stages the compiled REA runtime plus production dependencies into the app assets during the Gradle build. The app embeds Node.js Mobile 24.18.0-0 (the REA package accepts Node `^24.11.0`) and calls REA's own `createCli(...).serve(...)` in-process over a loopback-only HTTP bridge.
+This is an Android host for the **real REA CLI codebase**, not a separate demo analyzer. It keeps the original repository beside `android-app/` and stages the compiled REA runtime plus production dependencies into the app assets during the Gradle build. The app embeds Node.js Mobile 24.22.1-0 (the REA package accepts Node `^24.11.0`) and calls REA's own `createCli(...).serve(...)` in-process over a loopback-only HTTP bridge.
 
 ## Build requirements
 
-- Android SDK Platform 35, Android Build Tools, JDK 17, Android NDK/toolchain as required by the Node mobile SDK.
+- Android SDK Platform 36, Android Build Tools, JDK 17, Android NDK/toolchain as required by the Node mobile SDK.
 - Node.js 24.x and npm available to the Gradle build host.
-- The embedded Node Mobile binary is pinned to the `24.18.0-0` release line referenced by the upstream mobile-build repository; the build downloads the release checksum manifest and fails closed if the artifact or checksum is unavailable.
+- The embedded Node Mobile binary is pinned to the `24.22.1-0` release line referenced by the upstream mobile-build repository; the build downloads the release checksum manifest and fails closed if the artifact or checksum is unavailable.
 - Internet access at build time to fetch npm dependencies and the pinned Node.js Mobile Android SDK archive.
 - The first build runs `npm ci`, `npm run compile`, generates skill artifacts, stages the runtime, downloads the Node Mobile SDK and verifies its SHA-256 against the release `SHA256SUMS` file.
 
