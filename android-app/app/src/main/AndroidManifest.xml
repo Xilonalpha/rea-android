@@ -4,6 +4,8 @@
     <application
         android:allowBackup="false"
         android:label="REA Reverse Engineering"
+        android:icon="@mipmap/rea_launcher"
+        android:roundIcon="@mipmap/rea_launcher"
         android:theme="@style/AppTheme"
         android:supportsRtl="true"
         android:usesCleartextTraffic="true">
