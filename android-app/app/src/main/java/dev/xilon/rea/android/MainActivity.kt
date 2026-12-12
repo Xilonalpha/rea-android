@@ -52,7 +52,7 @@ class MainActivity : Activity() {
             setBackgroundColor(0xFF10141D.toInt())
         }
         val heading = TextView(this).apply {
-            text = "REA · REVERSE ENGINEERING"
+            text = "XILON · REVERSE ENGINEERING"
             textSize = 20f
             setTextColor(0xFFF1F5F9.toInt())
             typeface = Typeface.DEFAULT_BOLD
@@ -79,7 +79,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
         }
         runButton = Button(this).apply {
-            text = "Rulează REA"
+            text = "Rulează analiza"
             isEnabled = false
             setOnClickListener { runCommand() }
         }
@@ -90,7 +90,7 @@ class MainActivity : Activity() {
         buttons.addView(runButton, LinearLayout.LayoutParams(0, -2, 1f))
         buttons.addView(fileButton, LinearLayout.LayoutParams(0, -2, 1f))
         output = TextView(this).apply {
-            text = "REA va afișa aici ieșirea motorului real. Funcțiile care cer binare native sau servicii desktop pot fi indisponibile pe Android."
+            text = "XILON va afișa aici ieșirea motorului REA. Funcțiile care cer binare native sau servicii desktop pot fi indisponibile pe Android."
             textSize = 13f
             typeface = Typeface.MONOSPACE
             setTextColor(0xFFDCE5F0.toInt())
@@ -169,7 +169,7 @@ class MainActivity : Activity() {
             return
         }
         runButton.isEnabled = false
-        status.text = "REA execută comanda…"
+        status.text = "XILON execută comanda prin motorul REA…"
         Thread {
             val result = runCatching {
                 val body = JSONObject().put("args", JSONArray(args)).toString()
